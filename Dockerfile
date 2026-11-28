@@ -13,6 +13,9 @@ RUN pip install -r requirements.txt
 COPY app ./app
 COPY models ./models
 
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+
 # Don't run as root inside the container
 RUN useradd --create-home appuser
 USER appuser

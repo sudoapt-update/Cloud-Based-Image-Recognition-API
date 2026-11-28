@@ -343,8 +343,7 @@ async function checkHealth() {
     const res = await fetch("/health");
     const h = await res.json();
     $("status").className = "pill ok";
-    const version = h.revision.split("--").pop();
-    $("status-text").textContent = `Online · ${version} · storage: ${h.storage}`;
+    $("status-text").textContent = `Online · ${h.version} · storage: ${h.storage}`;
   } catch {
     $("status").className = "pill bad";
     $("status-text").textContent = "Offline";
