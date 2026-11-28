@@ -7,12 +7,12 @@
 import json
 import logging
 import time
-from collections import deque
+from collections import OrderedDict
 from datetime import datetime, timezone
 from itertools import islice
 from typing import Protocol
 
-from azure.core.exceptions import ResourceExistsError
+from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
 from azure.data.tables import TableServiceClient
 from azure.storage.blob import BlobServiceClient, ContentSettings
 
@@ -27,19 +27,28 @@ class Storage(Protocol):
 
     def save(self, record: dict, image_bytes: bytes, content_type: str) -> None: ...
     def recent(self, limit: int) -> list[dict]: ...
+    def get_image(self, image_id: str) -> tuple[bytes, str] | None: ...
 
 
 class MemoryStorage:
     name = "memory"
 
     def __init__(self, max_items: int = 100):
-        self._items: deque[dict] = deque(maxlen=max_items)
+        self.max_items = max_items
+        # id -> (record, image_bytes, content_type); insertion order = time order
+        self._items: OrderedDict[str, tuple[dict, bytes, str]] = OrderedDict()
 
     def save(self, record: dict, image_bytes: bytes, content_type: str) -> None:
-        self._items.appendleft(record)
+        self._items[record["id"]] = (record, image_bytes, content_type)
+        if len(self._items) > self.max_items:
+            self._items.popitem(last=False)  # drop the oldest
 
     def recent(self, limit: int) -> list[dict]:
-        return list(islice(self._items, limit))
+        return [record for record, _, _ in islice(reversed(self._items.values()), limit)]
+
+    def get_image(self, image_id: str) -> tuple[bytes, str] | None:
+        item = self._items.get(image_id)
+        return (item[1], item[2]) if item else None
 
 
 class AzureStorage:
@@ -59,7 +68,7 @@ class AzureStorage:
         table_service.create_table_if_not_exists(table)
 
     def save(self, record: dict, image_bytes: bytes, content_type: str) -> None:
-        blob_name = f"{record['created_at'][:10]}/{record['id']}"
+        blob_name = record["id"]  # blob named by prediction id -> direct lookup in get_image()
         self.container.upload_blob(
             blob_name,
             image_bytes,
@@ -79,6 +88,7 @@ class AzureStorage:
                 "predictions": json.dumps(record["predictions"]),
                 "latency_ms": record["latency_ms"],
                 "created_at": record["created_at"],
+                "served_by": record["served_by"],
             }
         )
 
@@ -93,9 +103,18 @@ class AzureStorage:
                 "predictions": json.loads(e["predictions"]),
                 "latency_ms": e["latency_ms"],
                 "created_at": e["created_at"],
+                "served_by": e.get("served_by", ""),
             }
             for e in islice(entities, limit)
         ]
+
+    def get_image(self, image_id: str) -> tuple[bytes, str] | None:
+        try:
+            downloader = self.container.download_blob(image_id)
+        except ResourceNotFoundError:
+            return None
+        content_type = downloader.properties.content_settings.content_type
+        return downloader.readall(), content_type or "application/octet-stream"
 
 
 def create_storage(connection_string: str | None, container: str, table: str) -> Storage:

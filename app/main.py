@@ -2,14 +2,17 @@
 
 import io
 import logging
+import os
+import socket
+import sys
 import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, HTTPException, Path as PathParam, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
@@ -17,12 +20,19 @@ from app.config import load_settings
 from app.model import ImageClassifier
 from app.storage import create_storage, utc_now_iso
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s - %(message)s")
+logging.basicConfig(level=logging.INFO, stream=sys.stdout,
+                    format="%(asctime)s %(levelname)s %(name)s - %(message)s")
 logger = logging.getLogger("api")
+# Azure SDK logs every HTTP request with all headers at INFO -> too noisy for Log Analytics
+logging.getLogger("azure").setLevel(logging.WARNING)
 
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP", "BMP", "GIF"}
 Image.MAX_IMAGE_PIXELS = 40_000_000  # protection against decompression bombs
 STATIC_DIR = Path(__file__).parent / "static"
+
+# Set by Azure Container Apps for every replica
+REVISION = os.getenv("CONTAINER_APP_REVISION", "local")
+REPLICA = os.getenv("CONTAINER_APP_REPLICA_NAME") or socket.gethostname()
 
 
 class Prediction(BaseModel):
@@ -36,6 +46,7 @@ class PredictionResponse(BaseModel):
     predictions: list[Prediction]
     latency_ms: float
     created_at: str
+    served_by: str
     stored: bool = True
 
 
@@ -45,6 +56,7 @@ class HistoryItem(BaseModel):
     predictions: list[Prediction]
     latency_ms: float
     created_at: str
+    served_by: str = ""
 
 
 @asynccontextmanager
@@ -83,9 +95,15 @@ def index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
+
 @app.get("/health", tags=["system"])
 def health(request: Request):
-    return {"status": "ok", "storage": request.app.state.storage.name}
+    return {"status": "ok", "storage": request.app.state.storage.name,
+            "revision": REVISION, "replica": REPLICA}
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["inference"])
@@ -120,9 +138,10 @@ async def predict(request: Request, file: UploadFile = File(...)):
         "predictions": predictions,
         "latency_ms": latency_ms,
         "created_at": utc_now_iso(),
+        "served_by": REPLICA,
     }
-    logger.info("prediction id=%s label=%s confidence=%.3f inference_ms=%.1f",
-                record["id"], predictions[0]["label"], predictions[0]["confidence"], latency_ms)
+    logger.info("prediction id=%s label=%s confidence=%.3f inference_ms=%.1f replica=%s",
+                record["id"], predictions[0]["label"], predictions[0]["confidence"], latency_ms, REPLICA)
 
     # Storage failure must not break inference: return the result anyway, flag it
     try:
@@ -139,3 +158,17 @@ async def predict(request: Request, file: UploadFile = File(...)):
 @app.get("/history", response_model=list[HistoryItem], tags=["inference"])
 async def history(request: Request, limit: int = Query(10, ge=1, le=50)):
     return await run_in_threadpool(request.app.state.storage.recent, limit)
+
+
+@app.get("/images/{image_id}", tags=["inference"],
+         responses={200: {"content": {"image/*": {}}}, 404: {"description": "Image not found"}})
+async def get_image(request: Request,
+                    image_id: str = PathParam(pattern=r"^[0-9a-f]{32}$")):
+    """Return an uploaded image. The blob container stays private - images are served only via the API."""
+    result = await run_in_threadpool(request.app.state.storage.get_image, image_id)
+    if result is None:
+        raise HTTPException(404, "Image not found")
+    data, content_type = result
+    # ids are unique and images never change -> safe to cache in the browser
+    return Response(data, media_type=content_type,
+                    headers={"Cache-Control": "private, max-age=86400"})

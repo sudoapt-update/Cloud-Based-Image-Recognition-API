@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+onnxruntime==1.32.0
+numpy==2.5.5
+pillow==13.0.0
+azure-storage-blob==12.31.1
+azure-data-tables==12.7.0

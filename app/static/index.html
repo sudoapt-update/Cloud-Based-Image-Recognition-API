@@ -4,112 +4,369 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Image Recognition API</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280;
-    --border: #e3e6eb; --accent: #2563eb; --bar: #dbe6fd; --error: #b91c1c;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151b; --card: #1b1f27; --text: #e7e9ee; --muted: #9aa1ad;
-      --border: #2b313c; --accent: #60a5fa; --bar: #1e3a5f; --error: #f87171;
-    }
+    --green-900: #0f3d2e;
+    --green-700: #1f6f54;   /* primary: deep emerald */
+    --green-600: #2a8565;
+    --green-100: #e3f1ea;
+    --green-50:  #f2f8f5;
+    --amber-500: #c98a1b;
+    --amber-100: #fbf1de;
+    --gray-900: #17211d;
+    --gray-600: #5c6b65;
+    --gray-400: #9aa7a1;
+    --gray-200: #e4e9e6;
+    --gray-100: #f1f4f2;
+    --white: #ffffff;
+    --red-600: #c0392b;
+    --red-50: #fdf0ee;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 61, 46, .04), 0 4px 16px rgba(15, 61, 46, .06);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  .sub a { color: var(--accent); }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-  #drop { border: 2px dashed var(--border); border-radius: 10px; padding: 32px; text-align: center;
-          cursor: pointer; color: var(--muted); transition: border-color .15s; }
-  #drop.over, #drop:hover { border-color: var(--accent); }
-  .result { display: grid; grid-template-columns: 200px 1fr; gap: 20px; margin-top: 20px; }
-  .result img { width: 200px; height: 200px; object-fit: cover; border-radius: 8px; }
-  .row { position: relative; padding: 6px 10px; margin-bottom: 6px; border-radius: 6px; overflow: hidden; }
-  .row .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar); z-index: 0; }
-  .row span { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 8px; }
-  .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
-  .error { color: var(--error); margin-top: 12px; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--gray-900);
+    background: linear-gradient(180deg, var(--green-50) 0, var(--white) 420px);
+    min-height: 100vh;
+  }
+  a { color: var(--green-700); }
+
+  /* ---------- header ---------- */
+  header { border-bottom: 1px solid var(--gray-200); background: rgba(255,255,255,.8); backdrop-filter: blur(8px);
+           position: sticky; top: 0; z-index: 10; }
+  .bar { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--green-700); display: grid; place-items: center; }
+  .brand { font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+  .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--gray-600); }
+  .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;
+          padding: 5px 11px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-400); }
+  .pill.ok { background: var(--green-100); color: var(--green-900); }
+  .pill.ok .dot { background: var(--green-600); box-shadow: 0 0 0 3px rgba(42,133,101,.2); }
+  .pill.bad { background: var(--red-50); color: var(--red-600); }
+  .pill.bad .dot { background: var(--red-600); }
+  .btn-link { font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 14px; border-radius: 10px;
+              border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-900); }
+  .btn-link:hover { border-color: var(--green-700); color: var(--green-700); }
+
+  /* ---------- layout ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 48px; }
+  .hero h1 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 6px; }
+  .hero p { margin: 0 0 28px; color: var(--gray-600); max-width: 620px; }
+  .card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius);
+          box-shadow: var(--shadow); padding: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  h2 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .muted { font-weight: 500; font-size: 13px; color: var(--gray-400); }
+
+  /* ---------- upload zone ---------- */
+  #drop { position: relative; height: 100%; min-height: 320px; border: 2px dashed var(--gray-200);
+          border-radius: 12px; display: grid; place-items: center; text-align: center; cursor: pointer;
+          background: var(--green-50); transition: border-color .15s, background .15s; overflow: hidden; }
+  #drop:hover, #drop.over { border-color: var(--green-600); background: var(--green-100); }
+  #drop:focus-visible { outline: 3px solid rgba(31,111,84,.35); outline-offset: 2px; }
+  .drop-hint .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--white); margin: 0 auto 12px;
+                     display: grid; place-items: center; box-shadow: var(--shadow); }
+  .drop-hint b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .drop-hint span { color: var(--gray-600); font-size: 13px; }
+  .drop-hint kbd { font: 12px "Inter", sans-serif; background: var(--white); border: 1px solid var(--gray-200);
+                   border-radius: 5px; padding: 1px 6px; }
+  #preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--gray-100); }
+  .overlay { position: absolute; inset: 0; background: rgba(255,255,255,.75); display: grid; place-items: center;
+             font-weight: 600; color: var(--green-900); }
+  .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--green-100);
+             border-top-color: var(--green-700); animation: spin .8s linear infinite; margin: 0 auto 10px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .change { position: absolute; right: 10px; bottom: 10px; font-size: 13px; font-weight: 500; background: var(--white);
+            border: 1px solid var(--gray-200); border-radius: 8px; padding: 5px 10px; box-shadow: var(--shadow); }
+
+  /* ---------- results ---------- */
+  .empty { height: 100%; min-height: 260px; display: grid; place-items: center; text-align: center; color: var(--gray-400); }
+  .top { margin-bottom: 18px; }
+  .top .label { font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-transform: capitalize; }
+  .top .conf { font-size: 14px; color: var(--gray-600); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+  .badge.high { background: var(--green-100); color: var(--green-900); }
+  .badge.mid { background: var(--amber-100); color: #7a520c; }
+  .badge.low { background: var(--gray-100); color: var(--gray-600); }
+  .pred { margin-bottom: 12px; }
+  .pred .row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+  .pred .row b { font-weight: 500; text-transform: capitalize; }
+  .pred .row span { color: var(--gray-600); font-variant-numeric: tabular-nums; }
+  .track { height: 8px; border-radius: 99px; background: var(--gray-100); overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; transition: width .5s ease; }
+  .fill.high { background: var(--green-700); }
+  .fill.mid { background: var(--amber-500); }
+  .fill.low { background: var(--gray-400); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--gray-200); }
+  .chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--gray-100); color: var(--gray-600); }
+  .chip.ok { background: var(--green-100); color: var(--green-900); }
+  .chip.warn { background: var(--amber-100); color: #7a520c; }
+  .note { display: flex; gap: 10px; margin: -4px 0 18px; padding: 10px 12px; border-radius: 10px;
+          background: var(--amber-100); color: #7a520c; font-size: 13px; line-height: 1.45; }
+  .note svg { flex: none; margin-top: 1px; }
+  .error { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--red-50); color: var(--red-600); font-size: 14px; }
+
+  /* ---------- history ---------- */
+  .history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .history-head h2 { margin: 0; }
+  button.ghost { font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; padding: 6px 12px; border-radius: 8px;
+                 border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-900); }
+  button.ghost:hover { border-color: var(--green-700); color: var(--green-700); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 500; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  h2 { font-size: 17px; margin: 0 0 12px; }
-  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } .result img { width: 100%; height: auto; } }
+  th { text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+       color: var(--gray-400); padding: 10px 10px; border-bottom: 1px solid var(--gray-200); }
+  td { padding: 10px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+  tbody tr { cursor: pointer; transition: background .1s; }
+  tbody tr:hover { background: var(--green-50); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--gray-100); display: block; }
+  .fname { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gray-600); }
+  .lbl { font-weight: 500; text-transform: capitalize; }
+  .time { white-space: nowrap; }
+  .time small { display: block; color: var(--gray-400); font-size: 12px; }
+
+  /* ---------- modal ---------- */
+  .modal { position: fixed; inset: 0; background: rgba(15,61,46,.35); backdrop-filter: blur(3px);
+           display: grid; place-items: center; padding: 16px; z-index: 50; }
+  .modal .card { width: min(760px, 100%); max-height: 90vh; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; position: relative; }
+  .modal img { width: 100%; border-radius: 10px; background: var(--gray-100); max-height: 420px; object-fit: contain; }
+  .close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 8px; border: none;
+           background: var(--gray-100); cursor: pointer; font-size: 18px; line-height: 1; color: var(--gray-600); }
+  .close:hover { background: var(--gray-200); }
+
+  footer { text-align: center; color: var(--gray-400); font-size: 13px; padding: 8px 0 32px; }
+
+  @media (max-width: 760px) {
+    .grid, .modal .card { grid-template-columns: 1fr; }
+    #drop { min-height: 240px; }
+    .hide-sm { display: none; }
+    .hero h1 { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Image Recognition API</h1>
-  <p class="sub">MobileNetV2 · ONNX Runtime · FastAPI on Azure Container Apps · <a href="/docs">API docs</a></p>
+<header>
+  <div class="bar">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+    </div>
+    <div class="brand">Image Recognition API<small>Cloud inference on Azure</small></div>
+    <div class="spacer"></div>
+    <span id="status" class="pill"><span class="dot"></span><span id="status-text">Checking…</span></span>
+    <a class="btn-link" href="/docs">API docs</a>
+  </div>
+</header>
 
-  <div class="card">
-    <div id="drop">Drop an image here or click to choose (JPEG, PNG, WEBP, max 5 MB)</div>
-    <input id="file" type="file" accept="image/*" hidden>
-    <div id="error" class="error" hidden></div>
-    <div id="result" class="result" hidden>
-      <img id="preview" alt="Uploaded image">
-      <div><div id="preds"></div><div id="meta" class="meta"></div></div>
+<main>
+  <section class="hero">
+    <h1>Recognize anything in an image</h1>
+    <p>Upload a photo and a MobileNetV2 model running in the cloud returns its top‑5 guesses out of 1,000 ImageNet categories.</p>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <div id="drop" tabindex="0" role="button" aria-label="Upload an image">
+        <div class="drop-hint" id="hint">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f6f54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          </div>
+          <b>Drop an image here</b>
+          <span>or click to browse · paste with <kbd>Ctrl</kbd>+<kbd>V</kbd></span><br>
+          <span>JPEG, PNG, WEBP · up to 5 MB</span>
+        </div>
+        <img id="preview" alt="" hidden>
+        <div id="loading" class="overlay" hidden><div><div class="spinner"></div>Analyzing…</div></div>
+        <span id="change" class="change" hidden>Choose another</span>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div id="error" class="error" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Result</h2>
+      <div id="empty" class="empty"><div>Your predictions will appear here</div></div>
+      <div id="result" hidden></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Recent predictions</h2>
+    <div class="history-head">
+      <h2>Recent predictions</h2>
+      <button class="ghost" id="refresh">Refresh</button>
+    </div>
     <table>
-      <thead><tr><th>Time (UTC)</th><th>File</th><th>Top label</th><th class="num">Confidence</th><th class="num">ms</th></tr></thead>
+      <thead>
+        <tr><th style="width:64px">Image</th><th>Time</th><th class="hide-sm">File</th><th>Top label</th>
+            <th class="num">Confidence</th><th class="num hide-sm">Latency</th></tr>
+      </thead>
       <tbody id="history"></tbody>
     </table>
   </div>
 </main>
+
+<footer>MobileNetV2 · ONNX Runtime · FastAPI · Docker · Azure Container Apps</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <img id="modal-img" alt="Uploaded image">
+    <div id="modal-body"></div>
+  </div>
+</div>
+
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const level = (c) => (c >= 0.6 ? "high" : c >= 0.3 ? "mid" : "low");
+const levelText = { high: "High confidence", mid: "Medium confidence", low: "Low confidence" };
 
+// Timestamps are stored in UTC on the server; displayed in UTC+5 (Kazakhstan).
+// "Etc/GMT-5" is the IANA name for a fixed UTC+5 offset (the sign is inverted by convention).
+const fmtTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Etc/GMT-5", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const fmtDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Etc/GMT-5", day: "numeric", month: "short" });
+
+function predictionsHtml(preds) {
+  const top = preds[0], lv = level(top.confidence);
+  return `
+    <div class="top">
+      <div class="label">${esc(top.label)}</div>
+      <div class="conf">${pct(top.confidence)} <span class="badge ${lv}">${levelText[lv]}</span></div>
+    </div>
+    ${lv === "low" ? `
+    <div class="note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>The model is not sure. The object may not be among the 1,000 ImageNet categories it was trained on.</span>
+    </div>` : ""}
+    ${preds.map((p) => `
+      <div class="pred">
+        <div class="row"><b>${esc(p.label)}</b><span>${pct(p.confidence)}</span></div>
+        <div class="track"><div class="fill ${level(p.confidence)}" style="width:${(p.confidence * 100).toFixed(1)}%"></div></div>
+      </div>`).join("")}`;
+}
+
+function metaHtml(item, stored) {
+  const d = new Date(item.created_at);
+  return `<div class="meta">
+    <span class="chip">⏱ ${item.latency_ms} ms inference</span>
+    <span class="chip">${fmtDate.format(d)}, ${fmtTime.format(d)}</span>
+    ${item.served_by ? `<span class="chip" title="${esc(item.served_by)}">Replica …${esc(item.served_by.slice(-6))}</span>` : ""}
+    ${stored === undefined ? "" : stored
+      ? `<span class="chip ok">Saved to cloud storage</span>`
+      : `<span class="chip warn">Not saved (storage error)</span>`}
+  </div>`;
+}
+
+// ---------- upload ----------
 async function upload(file) {
+  if (!file || !file.type.startsWith("image/")) return showError("Please choose an image file.");
   $("error").hidden = true;
-  $("drop").textContent = "Analyzing " + file.name + "…";
+  $("hint").hidden = true;
+  $("preview").src = URL.createObjectURL(file);
+  $("preview").hidden = false;
+  $("loading").hidden = false;
+  $("change").hidden = true;
+
   const body = new FormData();
   body.append("file", file);
   try {
     const res = await fetch("/predict", { method: "POST", body });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || res.statusText);
-    $("preview").src = URL.createObjectURL(file);
-    $("preds").innerHTML = data.predictions.map((p) =>
-      `<div class="row"><div class="fill" style="width:${(p.confidence * 100).toFixed(1)}%"></div>
-       <span><b>${esc(p.label)}</b><span>${(p.confidence * 100).toFixed(1)}%</span></span></div>`).join("");
-    $("meta").textContent = `Inference: ${data.latency_ms} ms · id ${data.id.slice(0, 8)}` +
-      (data.stored ? " · saved to storage" : " · NOT saved (storage error)");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+    $("result").innerHTML = predictionsHtml(data.predictions) + metaHtml(data, data.stored);
     $("result").hidden = false;
+    $("empty").hidden = true;
     loadHistory();
   } catch (e) {
-    $("error").textContent = "Error: " + e.message;
-    $("error").hidden = false;
+    showError(e.message);
   } finally {
-    $("drop").textContent = "Drop another image or click to choose";
+    $("loading").hidden = true;
+    $("change").hidden = false;
   }
 }
 
-async function loadHistory() {
-  const res = await fetch("/history?limit=10");
-  if (!res.ok) return;
-  const items = await res.json();
-  $("history").innerHTML = items.map((h) =>
-    `<tr><td>${esc(h.created_at.slice(11, 19))}</td><td>${esc(h.filename)}</td>
-     <td>${esc(h.predictions[0].label)}</td>
-     <td class="num">${(h.predictions[0].confidence * 100).toFixed(1)}%</td>
-     <td class="num">${h.latency_ms}</td></tr>`).join("") ||
-    `<tr><td colspan="5" style="color:var(--muted)">No predictions yet</td></tr>`;
+function showError(msg) {
+  $("error").textContent = msg;
+  $("error").hidden = false;
 }
 
+// ---------- history ----------
+let historyItems = [];
+
+async function loadHistory() {
+  try {
+    const res = await fetch("/history?limit=10");
+    if (!res.ok) throw new Error();
+    historyItems = await res.json();
+  } catch { return; }
+  $("history").innerHTML = historyItems.map((h, i) => {
+    const d = new Date(h.created_at), top = h.predictions[0];
+    return `<tr data-i="${i}">
+      <td><img class="thumb" src="/images/${h.id}" alt="" loading="lazy"></td>
+      <td class="time">${fmtTime.format(d)}<small>${fmtDate.format(d)}</small></td>
+      <td class="fname hide-sm" title="${esc(h.filename)}">${esc(h.filename)}</td>
+      <td class="lbl">${esc(top.label)}</td>
+      <td class="num"><span class="badge ${level(top.confidence)}">${pct(top.confidence)}</span></td>
+      <td class="num hide-sm">${h.latency_ms} ms</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6" style="color:var(--gray-400);text-align:center;padding:28px">No predictions yet — upload an image above</td></tr>`;
+}
+
+$("history").onclick = (e) => {
+  const row = e.target.closest("tr[data-i]");
+  if (row) openModal(historyItems[row.dataset.i]);
+};
+
+function openModal(item) {
+  $("modal-img").src = `/images/${item.id}`;
+  $("modal-body").innerHTML =
+    `<div style="color:var(--gray-600);font-size:13px;margin-bottom:10px;padding-right:36px;word-break:break-all">${esc(item.filename)}</div>` +
+    predictionsHtml(item.predictions) + metaHtml(item);
+  $("modal").hidden = false;
+}
+const closeModal = () => ($("modal").hidden = true);
+$("close").onclick = closeModal;
+$("modal").onclick = (e) => { if (e.target === $("modal")) closeModal(); };
+
+// ---------- status ----------
+async function checkHealth() {
+  try {
+    const res = await fetch("/health");
+    const h = await res.json();
+    $("status").className = "pill ok";
+    const version = h.revision.split("--").pop();
+    $("status-text").textContent = `Online · ${version} · storage: ${h.storage}`;
+  } catch {
+    $("status").className = "pill bad";
+    $("status-text").textContent = "Offline";
+  }
+}
+
+// ---------- events ----------
 const drop = $("drop");
 drop.onclick = () => $("file").click();
-$("file").onchange = (e) => e.target.files[0] && upload(e.target.files[0]);
+drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } };
+$("file").onchange = (e) => { upload(e.target.files[0]); e.target.value = ""; };
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
 drop.ondragleave = () => drop.classList.remove("over");
-drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]); };
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); upload(e.dataTransfer.files[0]); };
+document.addEventListener("paste", (e) => {
+  const item = [...e.clipboardData.items].find((i) => i.type.startsWith("image/"));
+  if (item) upload(item.getAsFile());
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+$("refresh").onclick = loadHistory;
+
+checkHealth();
 loadHistory();
 </script>
 </body>
