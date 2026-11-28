@@ -3,7 +3,6 @@
 import io
 import logging
 import os
-import socket
 import sys
 import time
 import uuid
@@ -31,9 +30,8 @@ Image.MAX_IMAGE_PIXELS = 40_000_000  # protection against decompression bombs
 STATIC_DIR = Path(__file__).parent / "static"
 
 VERSION = os.getenv("APP_VERSION", "dev")
-# Set by Azure Container Apps for every replica
-REVISION = os.getenv("CONTAINER_APP_REVISION", "local")
-REPLICA = os.getenv("CONTAINER_APP_REPLICA_NAME") or socket.gethostname()
+# Unique id of this container instance
+REPLICA = os.getenv("CONTAINER_APP_REPLICA_NAME") or f"replica-{uuid.uuid4().hex[:8]}"
 
 
 class Prediction(BaseModel):
@@ -69,8 +67,8 @@ async def lifespan(app: FastAPI):
     app.state.storage = create_storage(
         settings.storage_connection_string, settings.blob_container, settings.table_name
     )
-    logger.info("Startup complete in %.0f ms (storage=%s)",
-                (time.perf_counter() - start) * 1000, app.state.storage.name)
+    logger.info("Startup complete in %.0f ms (version=%s, storage=%s, replica=%s)",
+                (time.perf_counter() - start) * 1000, VERSION, app.state.storage.name, REPLICA)
     yield
 
 
@@ -104,7 +102,7 @@ def favicon():
 @app.get("/health", tags=["system"])
 def health(request: Request):
     return {"status": "ok", "version": VERSION, "storage": request.app.state.storage.name,
-            "revision": REVISION, "replica": REPLICA}
+            "replica": REPLICA}
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["inference"])
