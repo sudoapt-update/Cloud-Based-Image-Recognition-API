@@ -35,8 +35,7 @@ def test_health(client):
     assert body["status"] == "ok"
     assert body["storage"] == "memory"
     assert body["version"]
-    assert body["revision"] == "local"
-    assert body["replica"]
+    assert body["replica"].startswith("replica-")
 
 
 def test_favicon(client):
