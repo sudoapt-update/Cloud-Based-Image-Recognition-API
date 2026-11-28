@@ -1,0 +1,865 @@
+﻿2026-11-28T15:12:50.6123052Z Current runner version: '2.338.2'
+2026-11-28T15:12:50.6177274Z ##[group]Runner Image Provisioner
+2026-11-28T15:12:50.6199057Z Hosted Compute Agent
+2026-11-28T15:12:50.6200186Z Version: 20261111.635
+2026-11-28T15:12:50.6201383Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T15:12:50.6202638Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T15:12:50.6203820Z Worker ID: ***2cb30f60-9274-462e-a7bd-9972a91227c3***
+2026-11-28T15:12:50.6205146Z Region: centralus
+2026-11-28T15:12:50.6206101Z Cloud: Azure
+2026-11-28T15:12:50.6207133Z ##[endgroup]
+2026-11-28T15:12:50.6209358Z ##[group]Operating System
+2026-11-28T15:12:50.6210626Z Ubuntu
+2026-11-28T15:12:50.6211433Z 26.04.1
+2026-11-28T15:12:50.6212369Z LTS
+2026-11-28T15:12:50.6213314Z ##[endgroup]
+2026-11-28T15:12:50.6214255Z ##[group]Runner Image
+2026-11-28T15:12:50.6215446Z Image: ubuntu-26.04
+2026-11-28T15:12:50.6216328Z Version: 20261122.9.1
+2026-11-28T15:12:50.6218320Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T15:12:50.6230962Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T15:12:50.6232409Z ##[endgroup]
+2026-11-28T15:12:50.6234720Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T15:12:50.6237688Z Contents: read
+2026-11-28T15:12:50.6238782Z Metadata: read
+2026-11-28T15:12:50.6239823Z Packages: read
+2026-11-28T15:12:50.6240654Z ##[endgroup]
+2026-11-28T15:12:50.6243511Z Secret source: Actions
+2026-11-28T15:12:50.6245237Z Cache mode: write
+2026-11-28T15:12:50.6246620Z Prepare workflow directory
+2026-11-28T15:12:50.7050095Z Prepare all required actions
+2026-11-28T15:12:50.7218279Z Getting action download info
+2026-11-28T15:12:50.9513119Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T15:12:51.0492307Z Download action repository 'azure/login@v2' (SHA:7184910d9eb2b1c5e48f7073824a90609bb9b6d6)
+2026-11-28T15:12:51.3766038Z Complete job name: deploy
+2026-11-28T15:12:51.4464459Z ##[group]Run actions/checkout@v4
+2026-11-28T15:12:51.4465260Z with:
+2026-11-28T15:12:51.4465852Z   repository: sudoapt-update/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:51.4469302Z   token: ***
+2026-11-28T15:12:51.4469767Z   ssh-strict: true
+2026-11-28T15:12:51.4470243Z   ssh-user: git
+2026-11-28T15:12:51.4470714Z   persist-credentials: true
+2026-11-28T15:12:51.4471224Z   clean: true
+2026-11-28T15:12:51.4471693Z   sparse-checkout-cone-mode: true
+2026-11-28T15:12:51.4472223Z   fetch-depth: 1
+2026-11-28T15:12:51.4472689Z   fetch-tags: false
+2026-11-28T15:12:51.4473153Z   show-progress: true
+2026-11-28T15:12:51.4473628Z   lfs: false
+2026-11-28T15:12:51.4474067Z   submodules: false
+2026-11-28T15:12:51.4474543Z   set-safe-directory: true
+2026-11-28T15:12:51.4475067Z   allow-unsafe-pr-checkout: false
+2026-11-28T15:12:51.4475755Z env:
+2026-11-28T15:12:51.4476230Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:12:51.4476742Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:12:51.4477289Z   APP_NAME: imgrec-api
+2026-11-28T15:12:51.4477784Z   REPOSITORY: imgrec-api
+2026-11-28T15:12:51.4478271Z ##[endgroup]
+2026-11-28T15:12:51.6936235Z Syncing repository: sudoapt-update/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:51.6939824Z ##[group]Getting Git version info
+2026-11-28T15:12:51.6941287Z Working directory is '/home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API'
+2026-11-28T15:12:51.6943273Z [command]/usr/bin/git version
+2026-11-28T15:12:51.6944045Z git version 2.56.1
+2026-11-28T15:12:51.6946391Z ##[endgroup]
+2026-11-28T15:12:51.6951403Z Temporarily overriding HOME='/home/runner/work/_temp/a1e6a3ed-8a02-49af-8838-ff1ba97b235e' before making global git config changes
+2026-11-28T15:12:51.6953329Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T15:12:51.6957055Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:51.6993398Z Deleting the contents of '/home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API'
+2026-11-28T15:12:51.6996235Z ##[group]Initializing the repository
+2026-11-28T15:12:51.6998315Z [command]/usr/bin/git init /home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:51.7096856Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T15:12:51.7099227Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T15:12:51.7101375Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T15:12:51.7115634Z hint: call:
+2026-11-28T15:12:51.7124414Z hint:
+2026-11-28T15:12:51.7125509Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T15:12:51.7127115Z hint:
+2026-11-28T15:12:51.7128230Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T15:12:51.7131009Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T15:12:51.7132562Z hint:
+2026-11-28T15:12:51.7133733Z hint: 	git branch -m <name>
+2026-11-28T15:12:51.7134571Z hint:
+2026-11-28T15:12:51.7135919Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T15:12:51.7138142Z Initialized empty Git repository in /home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API/.git/
+2026-11-28T15:12:51.7145339Z [command]/usr/bin/git remote add origin https://github.com/sudoapt-update/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:51.7189586Z ##[endgroup]
+2026-11-28T15:12:51.7191185Z ##[group]Disabling automatic garbage collection
+2026-11-28T15:12:51.7192766Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T15:12:51.7270316Z ##[endgroup]
+2026-11-28T15:12:51.7271985Z ##[group]Setting up auth
+2026-11-28T15:12:51.7273656Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T15:12:51.7360716Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T15:12:51.8098223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T15:12:51.8103698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T15:12:51.8303576Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T15:12:51.8317964Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T15:12:51.8550722Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T15:12:51.8582313Z ##[endgroup]
+2026-11-28T15:12:51.8584499Z ##[group]Fetching the repository
+2026-11-28T15:12:51.8592415Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2465992bcf6e9a0929d174a2b024a3669ae1e4ac:refs/remotes/origin/main
+2026-11-28T15:12:52.8065642Z From https://github.com/sudoapt-update/Cloud-Based-Image-Recognition-API
+2026-11-28T15:12:52.8067767Z  * [new ref]         2465992bcf6e9a0929d174a2b024a3669ae1e4ac -> origin/main
+2026-11-28T15:12:52.8082564Z ##[endgroup]
+2026-11-28T15:12:52.8084425Z ##[group]Determining the checkout info
+2026-11-28T15:12:52.8086202Z ##[endgroup]
+2026-11-28T15:12:52.8087305Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T15:12:52.8132793Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T15:12:52.8168014Z ##[group]Checking out the ref
+2026-11-28T15:12:52.8170600Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-28T15:12:52.8855833Z Switched to a new branch 'main'
+2026-11-28T15:12:52.8868840Z branch 'main' set up to track 'origin/main'.
+2026-11-28T15:12:52.8882910Z ##[endgroup]
+2026-11-28T15:12:52.8922104Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T15:12:52.8939804Z 2465992bcf6e9a0929d174a2b024a3669ae1e4ac
+2026-11-28T15:12:52.9275051Z ##[group]Run azure/login@v2
+2026-11-28T15:12:52.9276265Z with:
+2026-11-28T15:12:52.9284843Z   creds: ***
+2026-11-28T15:12:52.9285911Z   enable-AzPSSession: false
+2026-11-28T15:12:52.9287093Z   environment: azurecloud
+2026-11-28T15:12:52.9288278Z   allow-no-subscriptions: false
+2026-11-28T15:12:52.9289619Z   audience: api://AzureADTokenExchange
+2026-11-28T15:12:52.9290934Z   auth-type: SERVICE_PRINCIPAL
+2026-11-28T15:12:52.9292091Z env:
+2026-11-28T15:12:52.9293060Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:12:52.9294209Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:12:52.9295381Z   APP_NAME: imgrec-api
+2026-11-28T15:12:52.9296468Z   REPOSITORY: imgrec-api
+2026-11-28T15:12:52.9297569Z ##[endgroup]
+2026-11-28T15:12:52.9743468Z Running Azure CLI Login.
+2026-11-28T15:12:54.4389598Z [command]/usr/bin/az cloud set -n azurecloud
+2026-11-28T15:12:54.8023495Z Done setting cloud: "azurecloud"
+2026-11-28T15:12:54.8052746Z Note: Azure/login action also supports OIDC login mechanism. Refer https://github.com/azure/login#configure-a-service-principal-with-a-federated-credential-to-use-oidc-based-authentication for more details.
+2026-11-28T15:12:54.8079379Z Attempting Azure CLI login by using service principal with secret...
+2026-11-28T15:12:56.2969927Z Subscription is set successfully.
+2026-11-28T15:12:56.2970774Z Azure CLI login succeeds by using service principal with secret.
+2026-11-28T15:12:56.3174945Z ##[group]Run latest=$(az acr repository show-tags --name "$ACR_NAME" --repository "$REPOSITORY" -o tsv 2>/dev/null \
+2026-11-28T15:12:56.3176253Z [36;1mlatest=$(az acr repository show-tags --name "$ACR_NAME" --repository "$REPOSITORY" -o tsv 2>/dev/null \[0m
+2026-11-28T15:12:56.3177175Z [36;1m         | grep -E '^v[0-9]+$' | sed 's/^v//' | sort -n | tail -1 || true)[0m
+2026-11-28T15:12:56.3177989Z [36;1mtag="v$(( $***latest:-0*** + 1 ))"[0m
+2026-11-28T15:12:56.3178758Z [36;1mecho "tag=$tag" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T15:12:56.3179492Z [36;1mecho "image=$ACR_NAME.azurecr.io/$REPOSITORY:$tag" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T15:12:56.3180161Z [36;1mecho "Next version: $tag"[0m
+2026-11-28T15:12:56.3228324Z shell: /usr/bin/bash -e ***0***
+2026-11-28T15:12:56.3229049Z env:
+2026-11-28T15:12:56.3229500Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:12:56.3229976Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:12:56.3230450Z   APP_NAME: imgrec-api
+2026-11-28T15:12:56.3230974Z   REPOSITORY: imgrec-api
+2026-11-28T15:12:56.3231446Z ##[endgroup]
+2026-11-28T15:13:02.7704394Z Next version: v4
+2026-11-28T15:13:02.7797749Z ##[group]Run az acr login --name "$ACR_NAME"
+2026-11-28T15:13:02.7798196Z [36;1maz acr login --name "$ACR_NAME"[0m
+2026-11-28T15:13:02.7798762Z [36;1mdocker build --build-arg APP_VERSION="v4" \[0m
+2026-11-28T15:13:02.7799290Z [36;1m  --tag "imgrecacr7502a2.azurecr.io/imgrec-api:v4" --tag "$ACR_NAME.azurecr.io/$REPOSITORY:latest" .[0m
+2026-11-28T15:13:02.7799825Z [36;1mdocker push "imgrecacr7502a2.azurecr.io/imgrec-api:v4"[0m
+2026-11-28T15:13:02.7800240Z [36;1mdocker push "$ACR_NAME.azurecr.io/$REPOSITORY:latest"[0m
+2026-11-28T15:13:02.7830909Z shell: /usr/bin/bash -e ***0***
+2026-11-28T15:13:02.7831190Z env:
+2026-11-28T15:13:02.7831437Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:13:02.7831743Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:13:02.7832037Z   APP_NAME: imgrec-api
+2026-11-28T15:13:02.7832299Z   REPOSITORY: imgrec-api
+2026-11-28T15:13:02.7832563Z ##[endgroup]
+2026-11-28T15:13:08.4954780Z Login Succeeded
+2026-11-28T15:13:08.9990672Z #0 building with "default" instance using docker driver
+2026-11-28T15:13:08.9991646Z 
+2026-11-28T15:13:08.9992265Z #1 [internal] load build definition from Dockerfile
+2026-11-28T15:13:08.9993257Z #1 transferring dockerfile: 823B done
+2026-11-28T15:13:08.9994051Z #1 DONE 0.0s
+2026-11-28T15:13:08.9994461Z 
+2026-11-28T15:13:08.9994949Z #2 [auth] library/python:pull token for registry-1.docker.io
+2026-11-28T15:13:09.1499131Z #2 DONE 0.0s
+2026-11-28T15:13:09.1499382Z 
+2026-11-28T15:13:09.1499655Z #3 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-11-28T15:13:09.4395360Z #3 DONE 0.5s
+2026-11-28T15:13:09.5536498Z 
+2026-11-28T15:13:09.5536989Z #4 [internal] load .dockerignore
+2026-11-28T15:13:09.5537600Z #4 transferring context: 118B done
+2026-11-28T15:13:09.5538075Z #4 DONE 0.0s
+2026-11-28T15:13:09.5538479Z 
+2026-11-28T15:13:09.5539316Z #5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-11-28T15:13:09.5540454Z #5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+2026-11-28T15:13:09.6659065Z #5 ...
+2026-11-28T15:13:09.6674681Z 
+2026-11-28T15:13:09.6679168Z #6 [internal] load build context
+2026-11-28T15:13:09.6687954Z #6 transferring context: 14.03MB 0.1s done
+2026-11-28T15:13:09.6710612Z #6 DONE 0.1s
+2026-11-28T15:13:09.6731333Z 
+2026-11-28T15:13:09.6733087Z #5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-11-28T15:13:09.6748929Z #5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+2026-11-28T15:13:09.6750285Z #5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 7.34MB / 12.12MB 0.2s
+2026-11-28T15:13:09.8156653Z #5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s
+2026-11-28T15:13:09.8168552Z #5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+2026-11-28T15:13:09.8169772Z #5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+2026-11-28T15:13:09.9583803Z #5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.3s done
+2026-11-28T15:13:09.9584459Z #5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.3s
+2026-11-28T15:13:09.9585378Z #5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 0.3s
+2026-11-28T15:13:10.1205084Z #5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.6s
+2026-11-28T15:13:10.2885283Z #5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.6s done
+2026-11-28T15:13:10.2886629Z #5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.6s done
+2026-11-28T15:13:10.2889122Z #5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-11-28T15:13:10.8050661Z #5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.7s done
+2026-11-28T15:13:10.8051392Z #5 DONE 1.3s
+2026-11-28T15:13:11.0215540Z 
+2026-11-28T15:13:11.0217403Z #5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-11-28T15:13:11.0221945Z #5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+2026-11-28T15:13:11.0222854Z #5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+2026-11-28T15:13:11.1908668Z #5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+2026-11-28T15:13:11.1913877Z #5 DONE 1.7s
+2026-11-28T15:13:11.3484793Z 
+2026-11-28T15:13:11.3485719Z #5 [1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-11-28T15:13:11.3487120Z #5 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+2026-11-28T15:13:11.3487809Z #5 DONE 1.7s
+2026-11-28T15:13:11.3488657Z 
+2026-11-28T15:13:11.3488933Z #7 [2/7] WORKDIR /app
+2026-11-28T15:13:13.4065687Z #7 DONE 2.2s
+2026-11-28T15:13:13.5780142Z 
+2026-11-28T15:13:13.5780700Z #8 [3/7] COPY requirements.txt .
+2026-11-28T15:13:13.5781121Z #8 DONE 0.0s
+2026-11-28T15:13:13.5781758Z 
+2026-11-28T15:13:13.5781959Z #9 [4/7] RUN pip install -r requirements.txt
+2026-11-28T15:13:14.6852390Z #9 1.258 Collecting fastapi==0.165.0 (from -r requirements.txt (line 1))
+2026-11-28T15:13:14.7893340Z #9 1.321   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+2026-11-28T15:13:14.7899593Z #9 1.362 Collecting uvicorn==0.54.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:14.9035637Z #9 1.375   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-28T15:13:14.9036404Z #9 1.398 Collecting python-multipart==0.0.34 (from -r requirements.txt (line 3))
+2026-11-28T15:13:14.9046179Z #9 1.410   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+2026-11-28T15:13:14.9047216Z #9 1.476 Collecting onnxruntime==1.32.0 (from -r requirements.txt (line 4))
+2026-11-28T15:13:15.0738742Z #9 1.496   Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+2026-11-28T15:13:15.0896212Z #9 1.662 Collecting numpy==2.5.5 (from -r requirements.txt (line 5))
+2026-11-28T15:13:15.2218563Z #9 1.675   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-28T15:13:15.2220014Z #9 1.794 Collecting pillow==13.0.0 (from -r requirements.txt (line 6))
+2026-11-28T15:13:15.3498160Z #9 1.807   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-11-28T15:13:15.3500209Z #9 1.835 Collecting azure-storage-blob==12.31.1 (from -r requirements.txt (line 7))
+2026-11-28T15:13:15.3501149Z #9 1.848   Downloading azure_storage_blob-12.31.1-py3-none-any.whl.metadata (26 kB)
+2026-11-28T15:13:15.3501837Z #9 1.872 Collecting azure-data-tables==12.7.0 (from -r requirements.txt (line 8))
+2026-11-28T15:13:15.3502484Z #9 1.885   Downloading azure_data_tables-12.7.0-py3-none-any.whl.metadata (38 kB)
+2026-11-28T15:13:15.3503121Z #9 1.922 Collecting starlette>=1.6.0 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.4841852Z #9 1.935   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-28T15:13:15.4842984Z #9 1.960 Collecting anyio>=4.1.0 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.4843987Z #9 1.974   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-11-28T15:13:15.4844948Z #9 2.057 Collecting pydantic>=2.9.0 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.6017121Z #9 2.070   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-11-28T15:13:15.6018246Z #9 2.111 Collecting typing-extensions>=4.8.0 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.6019850Z #9 2.125   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-28T15:13:15.6020706Z #9 2.144 Collecting typing-inspection>=0.4.2 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.6021528Z #9 2.157   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-11-28T15:13:15.6022321Z #9 2.174 Collecting annotated-doc>=0.0.2 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.7112982Z #9 2.187   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-11-28T15:13:15.7114172Z #9 2.213 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:15.7115353Z #9 2.226   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+2026-11-28T15:13:15.7116510Z #9 2.251 Collecting click>=7.0 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:15.7117273Z #9 2.265   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-28T15:13:15.7118104Z #9 2.283 Collecting h11>=0.8 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:15.9300840Z #9 2.297   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-28T15:13:15.9301838Z #9 2.319 Collecting flatbuffers (from onnxruntime==1.32.0->-r requirements.txt (line 4))
+2026-11-28T15:13:15.9303281Z #9 2.332   Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+2026-11-28T15:13:15.9322588Z #9 2.360 Collecting packaging (from onnxruntime==1.32.0->-r requirements.txt (line 4))
+2026-11-28T15:13:15.9323620Z #9 2.374   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-28T15:13:15.9324322Z #9 2.502 Collecting protobuf>=4.25.8 (from onnxruntime==1.32.0->-r requirements.txt (line 4))
+2026-11-28T15:13:16.1241594Z #9 2.516   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-11-28T15:13:16.1242896Z #9 2.542 Collecting azure-core>=1.37.0 (from azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:16.1244013Z #9 2.555   Downloading azure_core-1.41.0-py3-none-any.whl.metadata (49 kB)
+2026-11-28T15:13:16.1245022Z #9 2.696 Collecting cryptography>=2.1.4 (from azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:16.3222872Z #9 2.710   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+2026-11-28T15:13:16.3224169Z #9 2.731 Collecting isodate>=0.6.1 (from azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:16.3225233Z #9 2.744   Downloading isodate-0.7.2-py3-none-any.whl.metadata (11 kB)
+2026-11-28T15:13:16.3519909Z #9 2.924 Collecting yarl>=1.0 (from azure-data-tables==12.7.0->-r requirements.txt (line 8))
+2026-11-28T15:13:16.4591274Z #9 2.938   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-11-28T15:13:16.4592962Z #9 2.983 Collecting httptools>=0.8.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.4594366Z #9 2.995   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-11-28T15:13:16.4595677Z #9 3.018 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.4596742Z #9 3.031   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-11-28T15:13:16.5608662Z #9 3.069 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.5610510Z #9 3.082   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-28T15:13:16.5613455Z #9 3.119 Collecting uvloop>=0.15.1 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.5614691Z #9 3.132   Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+2026-11-28T15:13:16.7543268Z #9 3.193 Collecting watchfiles>=0.20 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.7544776Z #9 3.206   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-11-28T15:13:16.7545945Z #9 3.327 Collecting websockets>=13.0 (from uvicorn[standard]==0.54.0->-r requirements.txt (line 2))
+2026-11-28T15:13:16.9292288Z #9 3.340   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-11-28T15:13:16.9294717Z #9 3.362 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:16.9295700Z #9 3.375   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-28T15:13:16.9296414Z #9 3.409 Collecting requests>=2.21.0 (from azure-core>=1.37.0->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:16.9297112Z #9 3.422   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-28T15:13:16.9297848Z #9 3.502 Collecting cffi>=2.0.0 (from cryptography>=2.1.4->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:17.1314990Z #9 3.515   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-11-28T15:13:17.1316877Z #9 3.540 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:17.1318869Z #9 3.553   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-11-28T15:13:17.4864324Z #9 4.059 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.165.0->-r requirements.txt (line 1))
+2026-11-28T15:13:17.6499133Z #9 4.072   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-11-28T15:13:17.7100334Z #9 4.282 Collecting multidict>=4.0 (from yarl>=1.0->azure-data-tables==12.7.0->-r requirements.txt (line 8))
+2026-11-28T15:13:17.8132960Z #9 4.296   Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-11-28T15:13:17.8134750Z #9 4.351 Collecting propcache>=0.2.1 (from yarl>=1.0->azure-data-tables==12.7.0->-r requirements.txt (line 8))
+2026-11-28T15:13:17.8136116Z #9 4.364   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-11-28T15:13:17.8137471Z #9 4.386 Collecting pycparser (from cffi>=2.0.0->cryptography>=2.1.4->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:17.9699798Z #9 4.399   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-11-28T15:13:17.9702735Z #9 4.542 Collecting charset_normalizer<4,>=2 (from requests>=2.21.0->azure-core>=1.37.0->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:18.0884891Z #9 4.555   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-28T15:13:18.0886180Z #9 4.590 Collecting urllib3<3,>=1.26 (from requests>=2.21.0->azure-core>=1.37.0->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:18.0887214Z #9 4.603   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-28T15:13:18.0888292Z #9 4.629 Collecting certifi>=2023.5.7 (from requests>=2.21.0->azure-core>=1.37.0->azure-storage-blob==12.31.1->-r requirements.txt (line 7))
+2026-11-28T15:13:18.0889411Z #9 4.642   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-28T15:13:18.0890075Z #9 4.661 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+2026-11-28T15:13:18.2170871Z #9 4.677 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+2026-11-28T15:13:18.2171379Z #9 4.690 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+2026-11-28T15:13:18.2171883Z #9 4.705 Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (27.8 MB)
+2026-11-28T15:13:18.2172986Z #9 4.790    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 348.2 MB/s eta 0:00:00
+2026-11-28T15:13:18.3216485Z #9 4.809 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-11-28T15:13:18.3218180Z #9 4.831    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 817.7 MB/s eta 0:00:00
+2026-11-28T15:13:18.3219585Z #9 4.845 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-11-28T15:13:18.3220880Z #9 4.855    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 905.3 MB/s eta 0:00:00
+2026-11-28T15:13:18.3221764Z #9 4.868 Downloading azure_storage_blob-12.31.1-py3-none-any.whl (455 kB)
+2026-11-28T15:13:18.3222548Z #9 4.881 Downloading azure_data_tables-12.7.0-py3-none-any.whl (133 kB)
+2026-11-28T15:13:18.3223336Z #9 4.894 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-11-28T15:13:18.4224763Z #9 4.907 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-11-28T15:13:18.4225612Z #9 4.920 Downloading azure_core-1.41.0-py3-none-any.whl (220 kB)
+2026-11-28T15:13:18.4226422Z #9 4.933 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-11-28T15:13:18.4226895Z #9 4.946 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-11-28T15:13:18.4227864Z #9 4.954    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 906.5 MB/s eta 0:00:00
+2026-11-28T15:13:18.4228764Z #9 4.966 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-28T15:13:18.4229385Z #9 4.980 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+2026-11-28T15:13:18.4230089Z #9 4.982    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 986.7 MB/s eta 0:00:00
+2026-11-28T15:13:18.4230544Z #9 4.995 Downloading isodate-0.7.2-py3-none-any.whl (22 kB)
+2026-11-28T15:13:18.5224942Z #9 5.008 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+2026-11-28T15:13:18.5227900Z #9 5.022 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-11-28T15:13:18.5230527Z #9 5.036 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-11-28T15:13:18.5231406Z #9 5.050 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-11-28T15:13:18.5232475Z #9 5.054    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 985.4 MB/s eta 0:00:00
+2026-11-28T15:13:18.5233080Z #9 5.067 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-11-28T15:13:18.5234027Z #9 5.080 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-28T15:13:18.5234886Z #9 5.082    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 1.1 GB/s eta 0:00:00
+2026-11-28T15:13:18.5235731Z #9 5.095 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-11-28T15:13:18.6333684Z #9 5.108 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-28T15:13:18.6334680Z #9 5.121 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-11-28T15:13:18.6335655Z #9 5.134 Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+2026-11-28T15:13:18.6336735Z #9 5.140    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 964.4 MB/s eta 0:00:00
+2026-11-28T15:13:18.6337491Z #9 5.153 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+2026-11-28T15:13:18.6338582Z #9 5.166 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+2026-11-28T15:13:18.6339554Z #9 5.179 Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-11-28T15:13:18.6345593Z #9 5.192 Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+2026-11-28T15:13:18.6346292Z #9 5.205 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-28T15:13:18.7368297Z #9 5.218 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-11-28T15:13:18.7369953Z #9 5.231 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-11-28T15:13:18.7372446Z #9 5.244 Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-28T15:13:18.7373343Z #9 5.257 Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+2026-11-28T15:13:18.7374256Z #9 5.270 Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+2026-11-28T15:13:18.7374813Z #9 5.283 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-28T15:13:18.7375211Z #9 5.296 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-28T15:13:18.7375795Z #9 5.309 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-11-28T15:13:18.8996097Z #9 5.323 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-28T15:13:18.9007294Z #9 5.336 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-11-28T15:13:18.9011308Z #9 5.472 Installing collected packages: flatbuffers, websockets, uvloop, urllib3, typing-extensions, pyyaml, python-multipart, python-dotenv, pycparser, protobuf, propcache, pillow, packaging, numpy, multidict, isodate, idna, httptools, h11, click, charset_normalizer, certifi, annotated-types, annotated-doc, yarl, uvicorn, typing-inspection, requests, pydantic-core, opentelemetry-api, onnxruntime, cffi, anyio, watchfiles, starlette, pydantic, cryptography, azure-core, fastapi, azure-storage-blob, azure-data-tables
+2026-11-28T15:13:23.5095312Z #9 10.08 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 azure-core-1.41.0 azure-data-tables-12.7.0 azure-storage-blob-12.31.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 fastapi-0.165.0 flatbuffers-25.12.19 h11-0.16.0 httptools-0.9.0 idna-3.20 isodate-0.7.2 multidict-7.2.1 numpy-2.5.5 onnxruntime-1.32.0 opentelemetry-api-1.45.2 packaging-26.4 pillow-13.0.0 propcache-0.5.4 protobuf-7.36.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.2.4 python-multipart-0.0.34 pyyaml-6.0.4 requests-2.34.2 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4 yarl-1.25.1
+2026-11-28T15:13:23.7531244Z #9 10.08 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-11-28T15:13:23.7533544Z #9 10.18 
+2026-11-28T15:13:23.7533971Z #9 10.18 [notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-11-28T15:13:23.7534516Z #9 10.18 [notice] To update, run: pip install --upgrade pip
+2026-11-28T15:13:26.5264681Z #9 DONE 13.1s
+2026-11-28T15:13:26.7393442Z 
+2026-11-28T15:13:26.7396696Z #10 [5/7] COPY app ./app
+2026-11-28T15:13:26.7397349Z #10 DONE 0.1s
+2026-11-28T15:13:26.7398651Z 
+2026-11-28T15:13:26.7398810Z #11 [6/7] COPY models ./models
+2026-11-28T15:13:26.7407242Z #11 DONE 0.2s
+2026-11-28T15:13:26.8926340Z 
+2026-11-28T15:13:26.8927285Z #12 [7/7] RUN useradd --create-home appuser
+2026-11-28T15:13:26.9126024Z #12 DONE 0.2s
+2026-11-28T15:13:27.0650235Z 
+2026-11-28T15:13:27.0660558Z #13 exporting to image
+2026-11-28T15:13:27.0660998Z #13 exporting layers
+2026-11-28T15:13:35.0028905Z #13 exporting layers 8.1s done
+2026-11-28T15:13:35.1757220Z #13 exporting manifest sha256:d667ada153020f50398bb77de35aab1bc0f61cb10026750dd00405394af40a3d done
+2026-11-28T15:13:35.1759287Z #13 exporting config sha256:01ce1619953cde1cd5f3c6cad4e6121804f184bc326ea392dbe7069d0c05f0d1 done
+2026-11-28T15:13:35.1760492Z #13 exporting attestation manifest sha256:14b0b913760d47bbce23cdd12980475abef933ab374d021400e05b5673f04e61 done
+2026-11-28T15:13:35.1761705Z #13 exporting manifest list sha256:3befc8a065723477a4c3d4b55b0c5a45835dc094edf12a8c14d7e8640826cc0b done
+2026-11-28T15:13:35.1762958Z #13 naming to imgrecacr7502a2.azurecr.io/imgrec-api:v4 done
+2026-11-28T15:13:35.1763726Z #13 unpacking to imgrecacr7502a2.azurecr.io/imgrec-api:v4
+2026-11-28T15:13:36.6050109Z #13 unpacking to imgrecacr7502a2.azurecr.io/imgrec-api:v4 1.6s done
+2026-11-28T15:13:36.6880492Z #13 naming to imgrecacr7502a2.azurecr.io/imgrec-api:latest done
+2026-11-28T15:13:36.6881350Z #13 unpacking to imgrecacr7502a2.azurecr.io/imgrec-api:latest done
+2026-11-28T15:13:36.6882380Z #13 DONE 9.7s
+2026-11-28T15:13:36.7080872Z The push refers to repository [imgrecacr7502a2.azurecr.io/imgrec-api]
+2026-11-28T15:13:36.8108316Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:36.8111616Z eab6c73d22dc: Waiting
+2026-11-28T15:13:36.8112104Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:36.8112594Z 0028e267c6d9: Waiting
+2026-11-28T15:13:36.8116419Z aec574cf31c8: Waiting
+2026-11-28T15:13:36.8116700Z 30cf67d7101c: Waiting
+2026-11-28T15:13:36.8117059Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:36.8117391Z e3e428093f5e: Waiting
+2026-11-28T15:13:36.8117663Z 286d8c291daa: Waiting
+2026-11-28T15:13:36.8118019Z 9b499b62be4e: Waiting
+2026-11-28T15:13:36.8119233Z 40748add9f4f: Waiting
+2026-11-28T15:13:36.9109060Z 0028e267c6d9: Waiting
+2026-11-28T15:13:36.9109995Z aec574cf31c8: Waiting
+2026-11-28T15:13:36.9110529Z 30cf67d7101c: Waiting
+2026-11-28T15:13:36.9110897Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:36.9111739Z e3e428093f5e: Waiting
+2026-11-28T15:13:36.9112066Z 286d8c291daa: Waiting
+2026-11-28T15:13:36.9112383Z 9b499b62be4e: Waiting
+2026-11-28T15:13:36.9112705Z 40748add9f4f: Waiting
+2026-11-28T15:13:36.9113021Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:36.9113342Z eab6c73d22dc: Waiting
+2026-11-28T15:13:36.9113655Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.0102452Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.0103367Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.0108602Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.0114020Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.0114412Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.0114747Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.0115099Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.0115464Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.0115812Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.0116143Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.0116479Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.1115520Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.1122267Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.1124151Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.1125330Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.1126554Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.1126913Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.1128949Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.1129858Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.1131198Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.1132447Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.1132830Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.2101956Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.2102659Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.2105700Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.2106218Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.2106574Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.2106945Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.2107285Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.2107596Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.2107896Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.2108223Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.2108779Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.3106478Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.3107292Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.3113958Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.3114363Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.3115830Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.3116270Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.3116611Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.3116955Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.3117290Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.3117628Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.3117982Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.4116063Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.4116771Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.4117185Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.4118029Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.4118726Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.4119200Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.4119551Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.4121522Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.4123098Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.4124542Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.4127034Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.5107951Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.5109406Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.5116871Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.5117230Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.5117522Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.5117749Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.5118071Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.5118541Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.5118888Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.5119220Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.5119581Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.6107250Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.6110883Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.6111818Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.6114659Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.6115041Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.6115654Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.6116208Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.6116544Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.6117576Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.6118122Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.6118868Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.7112342Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.7149144Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.7149835Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.7151743Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.7152122Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.7152465Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.7152817Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.7153162Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.7153514Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.7153848Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.7154218Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.8110256Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.8112651Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.8113748Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.8114274Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.8115953Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.8118984Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.8119619Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.8121578Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.8122959Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:37.8123637Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.8126849Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.9110003Z 0028e267c6d9: Waiting
+2026-11-28T15:13:37.9110811Z aec574cf31c8: Waiting
+2026-11-28T15:13:37.9111774Z 30cf67d7101c: Waiting
+2026-11-28T15:13:37.9113120Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:37.9113928Z e3e428093f5e: Waiting
+2026-11-28T15:13:37.9115008Z 286d8c291daa: Waiting
+2026-11-28T15:13:37.9115969Z 9b499b62be4e: Waiting
+2026-11-28T15:13:37.9117503Z 40748add9f4f: Waiting
+2026-11-28T15:13:37.9121500Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:37.9122990Z eab6c73d22dc: Waiting
+2026-11-28T15:13:37.9124219Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.0110116Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.0111496Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.0114582Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.0120649Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.0121158Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.0121590Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.0122001Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.0122462Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.0122863Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.0123272Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.0123689Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.1109195Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.1110132Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.1111657Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.1112479Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.1113341Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.1113999Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.1115558Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.1116446Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.1116840Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.1117413Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.1117956Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.2106135Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.2107329Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.2107939Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.2108305Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.2110125Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.2111540Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.2113069Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.2114148Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.2115258Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.2115820Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.2116180Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.3109743Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.3111815Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.3112251Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.3114093Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.3116286Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.3118158Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.3118854Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.3120459Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.3122336Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.3123258Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.3124675Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.4101952Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.4104583Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.4106002Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.4106396Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.4106875Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.4107192Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.4107716Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.4108050Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.4108497Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.4108831Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.4109446Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.5105684Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.5106189Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.5108298Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.5109081Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.5111197Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.5111519Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.5111816Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.5112104Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.5112403Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.5112734Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.5113030Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.6114679Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.6115899Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.6118319Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.6118901Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.6121567Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.6121918Z 40748add9f4f: Waiting
+2026-11-28T15:13:38.6122198Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.6122543Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.6122826Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.6123117Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.6123449Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.7104043Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.7105218Z e3e428093f5e: Waiting
+2026-11-28T15:13:38.7107875Z 286d8c291daa: Waiting
+2026-11-28T15:13:38.7109537Z 9b499b62be4e: Waiting
+2026-11-28T15:13:38.7110163Z 40748add9f4f: Layer already exists
+2026-11-28T15:13:38.7111598Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:38.7113809Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.7114609Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.7117506Z 0028e267c6d9: Waiting
+2026-11-28T15:13:38.7120695Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.7122317Z 30cf67d7101c: Waiting
+2026-11-28T15:13:38.8109604Z 30cf67d7101c: Layer already exists
+2026-11-28T15:13:38.8110612Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.8113441Z e3e428093f5e: Layer already exists
+2026-11-28T15:13:38.8113908Z 286d8c291daa: Layer already exists
+2026-11-28T15:13:38.8115026Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.8115953Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.8116618Z aec574cf31c8: Waiting
+2026-11-28T15:13:38.9106994Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:38.9109165Z eab6c73d22dc: Waiting
+2026-11-28T15:13:38.9117943Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:38.9127816Z aec574cf31c8: Waiting
+2026-11-28T15:13:39.1109832Z 9b499b62be4e: Pushed
+2026-11-28T15:13:39.3111080Z 0028e267c6d9: Pushed
+2026-11-28T15:13:39.4109367Z 53a1d0c6186b: Pushed
+2026-11-28T15:13:39.4110212Z eab6c73d22dc: Pushed
+2026-11-28T15:13:39.4110618Z e4075f4c3bd1: Pushed
+2026-11-28T15:13:43.1108222Z aec574cf31c8: Pushed
+2026-11-28T15:13:56.1103219Z d1ee07f5ca88: Pushed
+2026-11-28T15:13:57.6116100Z v4: digest: sha256:3befc8a065723477a4c3d4b55b0c5a45835dc094edf12a8c14d7e8640826cc0b size: 856
+2026-11-28T15:13:57.6266429Z The push refers to repository [imgrecacr7502a2.azurecr.io/imgrec-api]
+2026-11-28T15:13:57.7279946Z eab6c73d22dc: Waiting
+2026-11-28T15:13:57.7280372Z 286d8c291daa: Waiting
+2026-11-28T15:13:57.7280684Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:57.7281015Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:57.7281333Z 30cf67d7101c: Waiting
+2026-11-28T15:13:57.7281608Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:57.7281932Z 9b499b62be4e: Waiting
+2026-11-28T15:13:57.7282250Z 40748add9f4f: Waiting
+2026-11-28T15:13:57.7282548Z 0028e267c6d9: Waiting
+2026-11-28T15:13:57.7282887Z aec574cf31c8: Waiting
+2026-11-28T15:13:57.7283180Z e3e428093f5e: Waiting
+2026-11-28T15:13:57.8292619Z eab6c73d22dc: Waiting
+2026-11-28T15:13:57.8293024Z 286d8c291daa: Waiting
+2026-11-28T15:13:57.8294731Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:57.8295567Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:57.8295907Z 30cf67d7101c: Waiting
+2026-11-28T15:13:57.8296250Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:57.8296667Z 9b499b62be4e: Waiting
+2026-11-28T15:13:57.8298781Z 40748add9f4f: Waiting
+2026-11-28T15:13:57.8299651Z 0028e267c6d9: Waiting
+2026-11-28T15:13:57.8300023Z aec574cf31c8: Waiting
+2026-11-28T15:13:57.8300541Z e3e428093f5e: Waiting
+2026-11-28T15:13:57.9281452Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:57.9282040Z 9b499b62be4e: Waiting
+2026-11-28T15:13:57.9284592Z 40748add9f4f: Waiting
+2026-11-28T15:13:57.9285062Z 0028e267c6d9: Waiting
+2026-11-28T15:13:57.9286106Z aec574cf31c8: Waiting
+2026-11-28T15:13:57.9288767Z e3e428093f5e: Waiting
+2026-11-28T15:13:57.9289354Z eab6c73d22dc: Waiting
+2026-11-28T15:13:57.9293517Z 286d8c291daa: Waiting
+2026-11-28T15:13:57.9294878Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:57.9295258Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:57.9295738Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.0280798Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.0281362Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.0282077Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.0282774Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.0283111Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.0283573Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.0283964Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.0284790Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.0285309Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.0285892Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.0286363Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.1273385Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.1292571Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.1292972Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.1293325Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.1293665Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.1293993Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.1294326Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.1294675Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.1295011Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.1295375Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.1295698Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.2273837Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.2274834Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.2275994Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.2276398Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.2276739Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.2277139Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.2278805Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.2279172Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.2279688Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.2280666Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.2281237Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.3278212Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.3279116Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.3282286Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.3283313Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.3285342Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.3286057Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.3286425Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.3286770Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.3287113Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.3287442Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.3287786Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.4279926Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.4283907Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.4284774Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.4285629Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.4286779Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.4287986Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.4289073Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.4291830Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.4292289Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.4292616Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.4292990Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.5277199Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.5278214Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.5278962Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.5279342Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.5279680Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.5280491Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.5280818Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.5281170Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.5281501Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.5281846Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.5282189Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.6275613Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.6276058Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.6276417Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.6276753Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.6277089Z 30cf67d7101c: Waiting
+2026-11-28T15:13:58.6277408Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.6277738Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.6278054Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.6280737Z 0028e267c6d9: Waiting
+2026-11-28T15:13:58.6281134Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.6281473Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.7274053Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.7276262Z 0028e267c6d9: Layer already exists
+2026-11-28T15:13:58.7277687Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.7278708Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.7280662Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.7282306Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.7283515Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.7284125Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.7284672Z 30cf67d7101c: Layer already exists
+2026-11-28T15:13:58.7285416Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.7286007Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.8279684Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.8280366Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.8281074Z 286d8c291daa: Waiting
+2026-11-28T15:13:58.8281505Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.8282101Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.8282475Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.8282814Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.8283141Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.8283483Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.9274084Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:58.9274798Z d1ee07f5ca88: Waiting
+2026-11-28T15:13:58.9275550Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:58.9276810Z 9b499b62be4e: Waiting
+2026-11-28T15:13:58.9277395Z 40748add9f4f: Waiting
+2026-11-28T15:13:58.9278106Z aec574cf31c8: Waiting
+2026-11-28T15:13:58.9278714Z e3e428093f5e: Waiting
+2026-11-28T15:13:58.9279380Z eab6c73d22dc: Waiting
+2026-11-28T15:13:58.9280159Z 286d8c291daa: Waiting
+2026-11-28T15:13:59.0272522Z eab6c73d22dc: Waiting
+2026-11-28T15:13:59.0273578Z 286d8c291daa: Waiting
+2026-11-28T15:13:59.0278218Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:59.0280799Z d1ee07f5ca88: Layer already exists
+2026-11-28T15:13:59.0281476Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:59.0282116Z 9b499b62be4e: Waiting
+2026-11-28T15:13:59.0282465Z 40748add9f4f: Waiting
+2026-11-28T15:13:59.0283512Z aec574cf31c8: Waiting
+2026-11-28T15:13:59.0283880Z e3e428093f5e: Waiting
+2026-11-28T15:13:59.1282499Z 53a1d0c6186b: Waiting
+2026-11-28T15:13:59.1283203Z 9b499b62be4e: Layer already exists
+2026-11-28T15:13:59.1283671Z 40748add9f4f: Layer already exists
+2026-11-28T15:13:59.1284075Z aec574cf31c8: Waiting
+2026-11-28T15:13:59.1284474Z e3e428093f5e: Layer already exists
+2026-11-28T15:13:59.1284897Z eab6c73d22dc: Already exists
+2026-11-28T15:13:59.1285289Z 286d8c291daa: Layer already exists
+2026-11-28T15:13:59.1285695Z e4075f4c3bd1: Waiting
+2026-11-28T15:13:59.2278900Z 53a1d0c6186b: Layer already exists
+2026-11-28T15:13:59.2279454Z aec574cf31c8: Layer already exists
+2026-11-28T15:13:59.2281232Z e4075f4c3bd1: Layer already exists
+2026-11-28T15:14:00.2327192Z latest: digest: sha256:3befc8a065723477a4c3d4b55b0c5a45835dc094edf12a8c14d7e8640826cc0b size: 856
+2026-11-28T15:14:00.2388695Z ##[group]Run az extension add --name containerapp --upgrade --only-show-errors
+2026-11-28T15:14:00.2389437Z [36;1maz extension add --name containerapp --upgrade --only-show-errors[0m
+2026-11-28T15:14:00.2389827Z [36;1maz containerapp update \[0m
+2026-11-28T15:14:00.2390179Z [36;1m  --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \[0m
+2026-11-28T15:14:00.2390578Z [36;1m  --image "imgrecacr7502a2.azurecr.io/imgrec-api:v4" \[0m
+2026-11-28T15:14:00.2391114Z [36;1m  --output none[0m
+2026-11-28T15:14:00.2391499Z [36;1mfqdn=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \[0m
+2026-11-28T15:14:00.2392012Z [36;1m       --query properties.configuration.ingress.fqdn -o tsv)[0m
+2026-11-28T15:14:00.2392414Z [36;1mecho "url=https://$fqdn" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T15:14:00.2421478Z shell: /usr/bin/bash -e ***0***
+2026-11-28T15:14:00.2421755Z env:
+2026-11-28T15:14:00.2421975Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:14:00.2422272Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:14:00.2422519Z   APP_NAME: imgrec-api
+2026-11-28T15:14:00.2422769Z   REPOSITORY: imgrec-api
+2026-11-28T15:14:00.2423015Z ##[endgroup]
+2026-11-28T15:14:14.6959251Z WARNING: The behavior of this command has been altered by the following extension: containerapp
+2026-11-28T15:14:23.4556361Z 
+2026-11-28T15:14:26.5507453Z / Running ..
+2026-11-28T15:14:29.4867230Z | Running ..
+2026-11-28T15:14:32.4333785Z \ Running ..
+2026-11-28T15:14:35.6177041Z - Running ..
+2026-11-28T15:14:38.5215786Z / Running ..
+2026-11-28T15:14:41.6809604Z | Running ..
+2026-11-28T15:14:41.9579914Z \ Running ..
+2026-11-28T15:14:45.1362871Z [KWARNING: The behavior of this command has been altered by the following extension: containerapp
+2026-11-28T15:14:49.1788016Z ##[group]Run expected="v4"
+2026-11-28T15:14:49.1788722Z [36;1mexpected="v4"[0m
+2026-11-28T15:14:49.1789038Z [36;1mfor i in $(seq 1 30); do[0m
+2026-11-28T15:14:49.1789598Z [36;1m  body=$(curl -fsS "https://imgrec-api.gentleriver-c134641e.centralindia.azurecontainerapps.io/health" || true)[0m
+2026-11-28T15:14:49.1790144Z [36;1m  echo "Attempt $i: $body"[0m
+2026-11-28T15:14:49.1790645Z [36;1m  if echo "$body" | grep -q "\"status\":\"ok\"" && echo "$body" | grep -q "\"version\":\"$expected\""; then[0m
+2026-11-28T15:14:49.1791087Z [36;1m    echo "Version $expected is healthy"[0m
+2026-11-28T15:14:49.1791384Z [36;1m    exit 0[0m
+2026-11-28T15:14:49.1791607Z [36;1m  fi[0m
+2026-11-28T15:14:49.1791821Z [36;1m  sleep 10[0m
+2026-11-28T15:14:49.1792070Z [36;1mdone[0m
+2026-11-28T15:14:49.1792398Z [36;1mecho "Health check failed: version $expected did not become healthy"[0m
+2026-11-28T15:14:49.1792759Z [36;1mexit 1[0m
+2026-11-28T15:14:49.1822171Z shell: /usr/bin/bash -e ***0***
+2026-11-28T15:14:49.1822446Z env:
+2026-11-28T15:14:49.1822679Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:14:49.1822954Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:14:49.1823214Z   APP_NAME: imgrec-api
+2026-11-28T15:14:49.1823458Z   REPOSITORY: imgrec-api
+2026-11-28T15:14:49.1823702Z ##[endgroup]
+2026-11-28T15:14:49.9182457Z Attempt 1: ***"status":"ok","version":"v4","storage":"azure","replica":"replica-4b1cdc36"***
+2026-11-28T15:14:49.9208805Z Version v4 is healthy
+2026-11-28T15:14:49.9253001Z ##[group]Run ***
+2026-11-28T15:14:49.9253453Z [36;1m***[0m
+2026-11-28T15:14:49.9253807Z [36;1m  echo "### Deployed v4"[0m
+2026-11-28T15:14:49.9254218Z [36;1m  echo ""[0m
+2026-11-28T15:14:49.9254605Z [36;1m  echo "| | |"[0m
+2026-11-28T15:14:49.9254970Z [36;1m  echo "|---|---|"[0m
+2026-11-28T15:14:49.9255494Z [36;1m  echo "| Image | \`imgrecacr7502a2.azurecr.io/imgrec-api:v4\` |"[0m
+2026-11-28T15:14:49.9256410Z [36;1m  echo "| URL | https://imgrec-api.gentleriver-c134641e.centralindia.azurecontainerapps.io |"[0m
+2026-11-28T15:14:49.9257280Z [36;1m  echo "| Commit | \`2465992bcf6e9a0929d174a2b024a3669ae1e4ac\` |"[0m
+2026-11-28T15:14:49.9257883Z [36;1m*** >> "$GITHUB_STEP_SUMMARY"[0m
+2026-11-28T15:14:49.9298021Z shell: /usr/bin/bash -e ***0***
+2026-11-28T15:14:49.9298593Z env:
+2026-11-28T15:14:49.9298930Z   RESOURCE_GROUP: rg-imgrec
+2026-11-28T15:14:49.9299321Z   ACR_NAME: imgrecacr7502a2
+2026-11-28T15:14:49.9299713Z   APP_NAME: imgrec-api
+2026-11-28T15:14:49.9300182Z   REPOSITORY: imgrec-api
+2026-11-28T15:14:49.9300556Z ##[endgroup]
+2026-11-28T15:14:49.9465870Z Post job cleanup.
+2026-11-28T15:14:49.9900307Z Clearing azure cli accounts from the local cache.
+2026-11-28T15:14:49.9907474Z [command]/usr/bin/az account clear
+2026-11-28T15:14:50.5424710Z Post job cleanup.
+2026-11-28T15:14:50.6310552Z [command]/usr/bin/git version
+2026-11-28T15:14:50.6379728Z git version 2.56.1
+2026-11-28T15:14:50.6474048Z Temporarily overriding HOME='/home/runner/work/_temp/067bae5f-cf22-40e0-933b-f484ffaebda8' before making global git config changes
+2026-11-28T15:14:50.6479005Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T15:14:50.6480492Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cloud-Based-Image-Recognition-API/Cloud-Based-Image-Recognition-API
+2026-11-28T15:14:50.6489167Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T15:14:50.6547566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T15:14:50.7359821Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T15:14:50.7446082Z http.https://github.com/.extraheader
+2026-11-28T15:14:50.7489662Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T15:14:50.7570587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T15:14:50.7973635Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T15:14:50.8029248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T15:14:50.8545586Z Cleaning up orphan processes
+2026-11-28T15:14:50.8845936Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, azure/login@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

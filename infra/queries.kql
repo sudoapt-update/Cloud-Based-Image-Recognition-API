@@ -1,0 +1,73 @@
+// KQL queries for the Azure Portal demo.
+// Portal -> imgrec-api -> Monitoring -> Logs -> switch to "KQL mode" -> paste one query -> Run.
+// Set the time range (top of the editor) to cover the period you want, e.g. "Last 24 hours".
+
+// ---------------------------------------------------------------------------
+// 1. Latest application logs
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api"
+| project TimeGenerated, Replica = ContainerGroupId_g, Log_s
+| order by TimeGenerated desc
+| take 100
+
+// ---------------------------------------------------------------------------
+// 2. Predictions per minute (chart)
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api" and Log_s has "prediction id="
+| summarize Predictions = count() by bin(TimeGenerated, 1m)
+| render timechart
+
+// ---------------------------------------------------------------------------
+// 3. Most frequently recognized labels
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api" and Log_s has "prediction id="
+| parse Log_s with * "label=" Label " confidence=" Confidence:real " inference_ms=" InferenceMs:real *
+| summarize Predictions = count(), AvgConfidence = round(avg(Confidence), 3), AvgInferenceMs = round(avg(InferenceMs), 1) by Label
+| top 15 by Predictions
+
+// ---------------------------------------------------------------------------
+// 4. Load distribution across replicas
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api" and Log_s has "prediction id=" and Log_s has "replica="
+| parse Log_s with * "replica=" Replica
+| summarize Predictions = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by Replica
+| order by FirstSeen asc
+
+// ---------------------------------------------------------------------------
+// 5. Active replicas per minute (autoscaling timeline, chart)
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api"
+| summarize ActiveReplicas = dcount(ContainerGroupId_g) by bin(TimeGenerated, 1m)
+| order by TimeGenerated asc
+| render timechart
+
+// ---------------------------------------------------------------------------
+// 6. Replica start events (scale-out and deployments)
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api" and Log_s has "api - Startup complete"
+| project TimeGenerated, Replica = ContainerGroupId_g, Log_s
+| order by TimeGenerated asc
+
+// ---------------------------------------------------------------------------
+// 7. Server-side /predict latency per minute
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api" and Log_s has "POST /predict ->"
+| parse Log_s with * "POST /predict -> " Status:int " (" DurationMs:real " ms)" *
+| summarize Requests = count(), AvgMs = round(avg(DurationMs)), P95Ms = round(percentile(DurationMs, 95)) by bin(TimeGenerated, 1m)
+| order by TimeGenerated asc
+
+// ---------------------------------------------------------------------------
+// 8. Server errors (should be empty)
+// ---------------------------------------------------------------------------
+ContainerAppConsoleLogs_CL
+| where ContainerAppName_s == "imgrec-api"
+| where Log_s has_any ("ERROR", "Traceback") or Log_s matches regex @"-> 5\d\d "
+| project TimeGenerated, Replica = ContainerGroupId_g, Log_s
+| order by TimeGenerated desc

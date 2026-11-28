@@ -1,0 +1,182 @@
+{
+  "target": "https://imgrec-api.gentleriver-c134641e.centralindia.azurecontainerapps.io",
+  "started_at": "2026-11-28T21:10:27",
+  "users": 40,
+  "duration_s": 180,
+  "total_requests": 4781,
+  "successful": 4781,
+  "errors": {},
+  "requests_per_sec": 26.4,
+  "latency_ms": {
+    "mean": 1508,
+    "p50": 734,
+    "p95": 4985,
+    "p99": 7875,
+    "max": 17468
+  },
+  "requests_per_replica": {
+    "replica-4b1cdc36": 2619,
+    "replica-4972db85": 1444,
+    "replica-2e940801": 718
+  },
+  "top_labels": {
+    "koala": 401,
+    "macaw": 401,
+    "ladybug": 400,
+    "sports car": 399,
+    "lemon": 399,
+    "pineapple": 399,
+    "pizza": 399,
+    "teddy": 398,
+    "kuvasz": 398,
+    "zebra": 396,
+    "banana": 396,
+    "cup": 395
+  },
+  "timeline": [
+    {
+      "second": 0,
+      "requests_per_sec": 23.0,
+      "p50_ms": 1688,
+      "p95_ms": 4969,
+      "errors": 0,
+      "replicas": 1
+    },
+    {
+      "second": 10,
+      "requests_per_sec": 21.1,
+      "p50_ms": 969,
+      "p95_ms": 5781,
+      "errors": 0,
+      "replicas": 1
+    },
+    {
+      "second": 20,
+      "requests_per_sec": 22.8,
+      "p50_ms": 1125,
+      "p95_ms": 3859,
+      "errors": 0,
+      "replicas": 1
+    },
+    {
+      "second": 30,
+      "requests_per_sec": 21.6,
+      "p50_ms": 1110,
+      "p95_ms": 5828,
+      "errors": 0,
+      "replicas": 1
+    },
+    {
+      "second": 40,
+      "requests_per_sec": 20.0,
+      "p50_ms": 1515,
+      "p95_ms": 6312,
+      "errors": 0,
+      "replicas": 1
+    },
+    {
+      "second": 50,
+      "requests_per_sec": 23.4,
+      "p50_ms": 937,
+      "p95_ms": 6344,
+      "errors": 0,
+      "replicas": 2
+    },
+    {
+      "second": 60,
+      "requests_per_sec": 26.6,
+      "p50_ms": 609,
+      "p95_ms": 5094,
+      "errors": 0,
+      "replicas": 2
+    },
+    {
+      "second": 70,
+      "requests_per_sec": 24.0,
+      "p50_ms": 609,
+      "p95_ms": 5922,
+      "errors": 0,
+      "replicas": 2
+    },
+    {
+      "second": 80,
+      "requests_per_sec": 26.9,
+      "p50_ms": 578,
+      "p95_ms": 4750,
+      "errors": 0,
+      "replicas": 2
+    },
+    {
+      "second": 90,
+      "requests_per_sec": 24.2,
+      "p50_ms": 594,
+      "p95_ms": 6547,
+      "errors": 0,
+      "replicas": 2
+    },
+    {
+      "second": 100,
+      "requests_per_sec": 25.2,
+      "p50_ms": 563,
+      "p95_ms": 5234,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 110,
+      "requests_per_sec": 25.4,
+      "p50_ms": 532,
+      "p95_ms": 5750,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 120,
+      "requests_per_sec": 26.5,
+      "p50_ms": 516,
+      "p95_ms": 4344,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 130,
+      "requests_per_sec": 33.6,
+      "p50_ms": 531,
+      "p95_ms": 4485,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 140,
+      "requests_per_sec": 38.1,
+      "p50_ms": 500,
+      "p95_ms": 3047,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 150,
+      "requests_per_sec": 34.0,
+      "p50_ms": 531,
+      "p95_ms": 4703,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 160,
+      "requests_per_sec": 29.9,
+      "p50_ms": 593,
+      "p95_ms": 3875,
+      "errors": 0,
+      "replicas": 3
+    },
+    {
+      "second": 170,
+      "requests_per_sec": 31.8,
+      "p50_ms": 797,
+      "p95_ms": 3407,
+      "errors": 0,
+      "replicas": 3
+    }
+  ]
+}

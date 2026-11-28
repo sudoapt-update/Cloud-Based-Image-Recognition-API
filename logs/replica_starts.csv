@@ -1,0 +1,7 @@
+﻿"TimeGenerated","Replica","Log"
+"2026-11-28T13:33:26.897Z","7034d234-3ee2-4d98-b3fd-f6a8acab35d9","2026-11-28 13:33:26,897 INFO api - Startup complete in 134 ms (storage=azure)"
+"2026-11-28T13:52:26.409Z","be811a67-013f-4bea-85d7-52886d4a93a9","2026-11-28 13:52:26,409 INFO api - Startup complete in 136 ms (storage=azure)"
+"2026-11-28T14:48:18.865Z","40a34e37-d162-4f3f-b38c-10492050afed","2026-11-28 14:48:18,865 INFO api - Startup complete in 174 ms (storage=azure)"
+"2026-11-28T15:14:38.008Z","e5c4ef28-3117-4a8b-9775-d056d328650a","2026-11-28 15:14:38,008 INFO api - Startup complete in 143 ms (version=v4, storage=azure, replica=replica-4b1cdc36)"
+"2026-11-28T16:08:17.455Z","fc2ab2de-9ee4-43a5-a68a-a3b1973da234","2026-11-28 16:08:17,455 INFO api - Startup complete in 136 ms (version=v4, storage=azure, replica=replica-4972db85)"
+"2026-11-28T16:09:17.089Z","072c8003-e845-458b-a54c-704c7876c1fe","2026-11-28 16:09:17,089 INFO api - Startup complete in 134 ms (version=v4, storage=azure, replica=replica-2e940801)"

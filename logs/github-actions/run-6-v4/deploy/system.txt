@@ -1,0 +1,9 @@
+2026-11-28T15:12:48.7170000Z Evaluating deploy.if
+2026-11-28T15:12:48.7170000Z Evaluating: (success() && (((github.event_name == 'push') && (github.ref == 'refs/heads/main'))))
+2026-11-28T15:12:48.7170000Z Expanded: (true && (('push' == 'push') && ('refs/heads/main' == 'refs/heads/main')))
+2026-11-28T15:12:48.7170000Z Result: true
+2026-11-28T15:12:48.9870000Z Job is about to start running on the hosted runner: GitHub Actions 1000000008
+2026-11-28T15:12:48.9730000Z Requested labels: ubuntu-latest
+2026-11-28T15:12:48.9730000Z Job defined at: sudoapt-update/Cloud-Based-Image-Recognition-API/.github/workflows/ci-cd.yml@refs/heads/main
+2026-11-28T15:12:48.9730000Z Waiting for a runner to pick up this job...
+2026-11-28T15:12:48.9860000Z Job is waiting for a hosted runner to come online.

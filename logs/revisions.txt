@@ -1,0 +1,3 @@
+﻿Revision            Image                                     Active    Created
+------------------  ----------------------------------------  --------  ---------------------------
+imgrec-api--latest  imgrecacr7502a2.azurecr.io/imgrec-api:v4  True      2026-11-28T15:14:41.5815714
