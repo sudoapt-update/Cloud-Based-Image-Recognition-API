@@ -68,7 +68,8 @@ jobs:
       - name: Build and push image
         run: |
           az acr login --name "$ACR_NAME"
-          docker build --tag "${{ steps.version.outputs.image }}" --tag "$ACR_NAME.azurecr.io/$REPOSITORY:latest" .
+          docker build --build-arg APP_VERSION="${{ steps.version.outputs.tag }}" \
+            --tag "${{ steps.version.outputs.image }}" --tag "$ACR_NAME.azurecr.io/$REPOSITORY:latest" .
           docker push "${{ steps.version.outputs.image }}"
           docker push "$ACR_NAME.azurecr.io/$REPOSITORY:latest"
 
@@ -79,7 +80,6 @@ jobs:
           az containerapp update \
             --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
             --image "${{ steps.version.outputs.image }}" \
-            --revision-suffix "${{ steps.version.outputs.tag }}" \
             --output none
           fqdn=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" \
                  --query properties.configuration.ingress.fqdn -o tsv)
@@ -87,17 +87,17 @@ jobs:
 
       - name: Smoke test (health check)
         run: |
-          expected="$APP_NAME--${{ steps.version.outputs.tag }}"
+          expected="${{ steps.version.outputs.tag }}"
           for i in $(seq 1 30); do
             body=$(curl -fsS "${{ steps.deploy.outputs.url }}/health" || true)
             echo "Attempt $i: $body"
-            if echo "$body" | grep -q "\"status\":\"ok\"" && echo "$body" | grep -q "\"revision\":\"$expected\""; then
-              echo "New revision $expected is healthy"
+            if echo "$body" | grep -q "\"status\":\"ok\"" && echo "$body" | grep -q "\"version\":\"$expected\""; then
+              echo "Version $expected is healthy"
               exit 0
             fi
             sleep 10
           done
-          echo "Health check failed: revision $expected did not become healthy"
+          echo "Health check failed: version $expected did not become healthy"
           exit 1
 
       - name: Summary
@@ -108,7 +108,6 @@ jobs:
             echo "| | |"
             echo "|---|---|"
             echo "| Image | \`${{ steps.version.outputs.image }}\` |"
-            echo "| Revision | \`$APP_NAME--${{ steps.version.outputs.tag }}\` |"
             echo "| URL | ${{ steps.deploy.outputs.url }} |"
             echo "| Commit | \`${{ github.sha }}\` |"
           } >> "$GITHUB_STEP_SUMMARY"

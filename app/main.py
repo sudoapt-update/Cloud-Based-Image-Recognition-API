@@ -30,6 +30,7 @@ ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP", "BMP", "GIF"}
 Image.MAX_IMAGE_PIXELS = 40_000_000  # protection against decompression bombs
 STATIC_DIR = Path(__file__).parent / "static"
 
+VERSION = os.getenv("APP_VERSION", "dev")
 # Set by Azure Container Apps for every replica
 REVISION = os.getenv("CONTAINER_APP_REVISION", "local")
 REPLICA = os.getenv("CONTAINER_APP_REPLICA_NAME") or socket.gethostname()
@@ -102,7 +103,7 @@ def favicon():
 
 @app.get("/health", tags=["system"])
 def health(request: Request):
-    return {"status": "ok", "storage": request.app.state.storage.name,
+    return {"status": "ok", "version": VERSION, "storage": request.app.state.storage.name,
             "revision": REVISION, "replica": REPLICA}
 
 

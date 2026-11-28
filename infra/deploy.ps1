@@ -101,7 +101,7 @@ Write-Host "Image        : $image" -ForegroundColor Cyan
 # Build locally and push to ACR
 $latestImage = "$acrName.azurecr.io/${repository}:latest"
 Invoke-Az acr login --name $acrName
-Invoke-Native docker build --tag $image --tag $latestImage $root
+Invoke-Native docker build --build-arg "APP_VERSION=$imageTag" --tag $image --tag $latestImage $root
 Invoke-Native docker push $image
 Invoke-Native docker push $latestImage
 $acrUser = Invoke-Az acr credential show --name $acrName --query username -o tsv
@@ -142,7 +142,7 @@ $appExists = Get-AzOptional containerapp show --resource-group $ResourceGroup --
 if (-not $appExists) {
     # Storage connection string is stored as a Container Apps SECRET and injected as an env var
     Invoke-Az containerapp create --resource-group $ResourceGroup --name $appName `
-        --environment $envName --image $image --revision-suffix $imageTag `
+        --environment $envName --image $image `
         --registry-server "$acrName.azurecr.io" --registry-username $acrUser --registry-password $acrPassword `
         --ingress external --target-port 8000 `
         --cpu 0.5 --memory 1.0Gi `
@@ -153,8 +153,7 @@ if (-not $appExists) {
         --output none
 } else {
     # Re-deploy: just roll out the new image as a new revision
-    Invoke-Az containerapp update --resource-group $ResourceGroup --name $appName --image $image `
-        --revision-suffix $imageTag --output none
+    Invoke-Az containerapp update --resource-group $ResourceGroup --name $appName --image $image --output none
 }
 
 $fqdn = Invoke-Az containerapp show --resource-group $ResourceGroup --name $appName `

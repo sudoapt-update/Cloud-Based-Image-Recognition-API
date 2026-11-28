@@ -34,6 +34,7 @@ def test_health(client):
     body = r.json()
     assert body["status"] == "ok"
     assert body["storage"] == "memory"
+    assert body["version"]
     assert body["revision"] == "local"
     assert body["replica"]
 
