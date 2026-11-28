@@ -1,0 +1,38 @@
+﻿{
+  "env": [
+    {
+      "name": "AZURE_STORAGE_CONNECTION_STRING",
+      "secretRef": "storage-conn",
+      "value": ""
+    }
+  ],
+  "image": "imgrecacr7502a2.azurecr.io/imgrec-api:v4",
+  "ingress": {
+    "external": true,
+    "targetPort": 8000
+  },
+  "location": "Central India",
+  "name": "imgrec-api",
+  "resources": {
+    "cpu": 0.5,
+    "ephemeralStorage": "2Gi",
+    "memory": "1.0Gi"
+  },
+  "scale": {
+    "cooldownPeriod": null,
+    "maxReplicas": 3,
+    "minReplicas": 1,
+    "pollingInterval": null,
+    "rules": [
+      {
+        "http": {
+          "metadata": {
+            "concurrentRequests": "10"
+          }
+        },
+        "name": "http-scaling"
+      }
+    ]
+  },
+  "url": "imgrec-api.gentleriver-c134641e.centralindia.azurecontainerapps.io"
+}
